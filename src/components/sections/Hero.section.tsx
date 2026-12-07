@@ -3,9 +3,10 @@ import Link from "next/link";
 import HeroImage from "@/assets/alunos_quadra.jpg";
 import { ArrowIcon, HeartIcon } from "@/components/ui/Icons";
 import SectionTag from "@/components/ui/SectionTag";
-import { siteConfig } from "@/utils/siteConfig";
+import { getSiteContent } from "@/lib/content/store";
 
-export default function Hero() {
+export default async function Hero() {
+  const { contact, home } = await getSiteContent();
   return (
     <section id="inicio" className="relative overflow-hidden px-6 pb-24 pt-14 lg:pt-20">
       {/* Formas decorativas nas cores do logo */}
@@ -15,23 +16,23 @@ export default function Hero() {
       <div className="container-apae relative grid items-center gap-14 lg:grid-cols-[1.05fr_1fr]">
         <div className="flex flex-col gap-7">
           <div className="animatedElementLeft">
-            <SectionTag label="Seja bem-vindo" />
+            <SectionTag label={home.heroTag} />
           </div>
           <h1
             className="animatedElementLeft m-0 font-display font-semibold leading-[1.04] text-ink"
             style={{ fontSize: "clamp(40px, 5.6vw, 68px)", textWrap: "balance" }}
           >
-            Fazendo história com pessoas com deficiência{" "}
+            {home.heroTitle}{" "}
             {/* Destaque amarelo que acompanha a quebra de linha no celular */}
             <span
               className="box-decoration-clone"
               style={{ backgroundImage: "linear-gradient(transparent 64%, #F6D31A 64%, #F6D31A 92%, transparent 92%)" }}
             >
-              intelectual e múltipla
+              {home.heroHighlight}
             </span>
           </h1>
           <p className="animatedElementLeft m-0 max-w-[580px] text-[19px] leading-[1.65] text-muted" style={{ textWrap: "pretty" }}>
-            {siteConfig.about}
+            {contact.about}
           </p>
           <div className="animatedElementLeft flex flex-wrap gap-4 pt-1">
             <Link
@@ -67,7 +68,7 @@ export default function Hero() {
             <span className="text-[13px] font-bold leading-tight text-muted">
               fundada em
               <br />
-              {siteConfig.foundedAt.replace(" de 1965", "")}
+              {contact.foundedAt.replace(/ de \d{4}$/, "")}
             </span>
           </div>
         </div>

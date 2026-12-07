@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import { Fredoka, Nunito } from "next/font/google";
 import Script from "next/script";
-import TopBar from "@/components/header/TopBar";
-import Header from "@/components/header/Header";
-import Footer from "@/components/footer/Footer";
 import "./globals.css";
 
 const nunito = Nunito({
@@ -36,12 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Ir para o conteúdo
         </a>
-        <div className="w-full overflow-x-clip bg-cream font-sans text-ink">
-          <TopBar />
-          <Header />
-          <main id="conteudo">{children}</main>
-          <Footer />
-        </div>
+        {children}
         {/* VLibras: tradutor de Libras do governo federal. O script cria o botão flutuante sozinho */}
         <Script src="https://vlibras.gov.br/app/vlibras-plugin.js" />
       </body>

@@ -3,11 +3,12 @@ import Link from "next/link";
 import AlunoMosaico from "@/assets/aluno_mosaico.jpg";
 import { ArrowIcon, CheckIcon } from "@/components/ui/Icons";
 import SectionTag from "@/components/ui/SectionTag";
-import { publicPolicies, specialties } from "@/utils/content";
+import { getSiteContent } from "@/lib/content/store";
 
 const policyColors = ["bg-sun text-ink", "bg-brand text-white", "bg-brand-deep text-white"];
 
-export default function Services() {
+export default async function Services() {
+  const { about, home } = await getSiteContent();
   return (
     <section className="px-6 py-[100px]">
       <div className="container-apae grid items-center gap-16 lg:grid-cols-[0.9fr_1.1fr]">
@@ -25,14 +26,11 @@ export default function Services() {
 
         <div className="animatedSide flex flex-col gap-7">
           <SectionTag label="O que fazemos" />
-          <h2 className="title-h2">Atendimento nas três políticas públicas</h2>
-          <p className="prose-apae m-0">
-            Serviços prestados nas três Políticas Públicas — Assistência Social, Saúde e Educação — contribuindo de forma
-            planejada e contínua para a melhoria da qualidade de vida da pessoa com deficiência e suas famílias.
-          </p>
+          <h2 className="title-h2">{home.servicesTitle}</h2>
+          <p className="prose-apae m-0">{home.servicesText}</p>
           <div className="flex flex-wrap gap-3">
-            {publicPolicies.map((policy, index) => (
-              <span key={policy} className={`rounded-full px-6 py-3 font-display text-[18px] font-medium ${policyColors[index]}`}>
+            {about.publicPolicies.map((policy, index) => (
+              <span key={index} className={`rounded-full px-6 py-3 font-display text-[18px] font-medium ${policyColors[index % policyColors.length]}`}>
                 {policy}
               </span>
             ))}
@@ -40,8 +38,8 @@ export default function Services() {
           <div className="flex flex-col gap-4 rounded-[28px] border border-line bg-white p-7">
             <h3 className="m-0 text-[17px] font-extrabold">Atendimentos nas mais diversas especialidades</h3>
             <ul className="m-0 grid list-none gap-x-6 gap-y-2.5 p-0 sm:grid-cols-2">
-              {specialties.map((specialty) => (
-                <li key={specialty} className="flex items-center gap-2.5 text-[16px] text-muted">
+              {about.specialties.map((specialty, index) => (
+                <li key={index} className="flex items-center gap-2.5 text-[16px] text-muted">
                   <CheckIcon className="h-5 w-5 shrink-0 text-brand" />
                   {specialty}
                 </li>

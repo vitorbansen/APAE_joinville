@@ -1,23 +1,26 @@
 import { PhoneIcon, SocialIcon, WhatsappIcon } from "@/components/ui/Icons";
-import { siteConfig, socialLinks } from "@/utils/siteConfig";
+import { getSocialLinks, phoneHref, whatsappHref } from "@/lib/content/derived";
+import { getSiteContent } from "@/lib/content/store";
 
-export default function TopBar() {
+export default async function TopBar() {
+  const { contact } = await getSiteContent();
+  const socialLinks = getSocialLinks(contact);
   return (
     <div className="bg-brand-deep text-[13px] text-mist">
       <div className="container-apae flex flex-wrap items-center justify-between gap-x-6 gap-y-2 px-6 py-2">
         <div className="flex flex-wrap gap-x-6 gap-y-1">
-          <a href={siteConfig.phoneHref} className="flex items-center gap-2 text-mist no-underline hover:text-sun">
+          <a href={phoneHref(contact.phone)} className="flex items-center gap-2 text-mist no-underline hover:text-sun">
             <PhoneIcon className="h-4 w-4" />
-            {siteConfig.phone}
+            {contact.phone}
           </a>
           <a
-            href={siteConfig.whatsappHref}
+            href={whatsappHref(contact)}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-2 text-mist no-underline hover:text-sun"
           >
             <WhatsappIcon className="h-4 w-4" />
-            {siteConfig.whatsapp}
+            {contact.whatsapp}
           </a>
         </div>
         <div className="hidden items-center gap-1 sm:flex">

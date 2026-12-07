@@ -1,4 +1,4 @@
-import type { SocialName } from "@/utils/siteConfig";
+import type { SocialName } from "@/lib/content/derived";
 
 interface IIcon {
   className?: string;

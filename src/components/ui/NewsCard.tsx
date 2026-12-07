@@ -2,18 +2,21 @@ import Image from "next/image";
 import Link from "next/link";
 import ApaeLogo from "@/assets/apae_logo.png";
 import { ArrowIcon } from "@/components/ui/Icons";
-import { formatDate, type INewsPost } from "@/utils/news";
+import { getImage } from "@/lib/content/images";
+import type { INewsPost } from "@/lib/content/types";
+import { formatDate } from "@/utils/news";
 
 export default function NewsCard({ post }: { post: INewsPost }) {
+  const cover = getImage(post.cover);
   return (
     <Link
       href={`/noticias/${post.slug}`}
       className="apae-card animatedSide group flex flex-col overflow-hidden rounded-[28px] border border-line bg-white text-ink no-underline"
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-sun-light">
-        {post.cover ? (
+        {cover ? (
           <Image
-            src={post.cover}
+            src={cover}
             alt=""
             fill
             sizes="(min-width: 768px) 560px, 100vw"
